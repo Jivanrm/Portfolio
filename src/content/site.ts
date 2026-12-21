@@ -1,0 +1,40 @@
+export const site = {
+  name: "Jivan R Mainali",
+  headline: "Computer engineer for electrical design, embedded hardware, and control systems",
+  shortHeadline: "Electrical design and embedded hardware.",
+  location: "Lake Charles, Louisiana",
+  graduation: "May 2026",
+  degree: "Bachelor of Science in Engineering, Computer Engineering",
+  university: "McNeese State University",
+  email: "jivanmainaliverified@gmail.com",
+  phone: "(510) 307-6109",
+  phoneHref: "tel:+15103076109",
+  linkedin: "https://linkedin.com/in/thejivanrm",
+  github: "https://github.com/JivanRM",
+  resume: "/Jivan-Mainali-Resume.pdf",
+  intro:
+    "I graduated with a B.S.E. in Computer Engineering from McNeese State University in May 2026. My projects are a motor-drive schematic, a senior-design 3D scanner, a smoke and flame alarm, and two Allen-Bradley labs: a temperature loop and a traffic sequence.",
+  valueLine:
+    "Looking for electrical design and embedded systems work.",
+  focusAreas: [
+    "Electrical schematics and PCB design",
+    "Embedded hardware and firmware",
+    "Instrumentation and sensor circuits",
+    "Control logic, including PLC ladder",
+  ],
+  targetRoles: [
+    "Electrical design engineer",
+    "Embedded systems engineer",
+    "Computer hardware engineer",
+    "Instrumentation engineer",
+    "Controls engineer",
+  ],
+  nav: [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/skills", label: "Skills" },
+    { href: "/projects", label: "Projects" },
+    { href: "/education", label: "Education" },
+    { href: "/contact", label: "Contact" },
+  ],
+} as const;

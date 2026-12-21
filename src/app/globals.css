@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f7fa;
+  --bg-deep: #e8eef4;
+  --surface: #ffffff;
+  --ink: #0f1a24;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --navy: #0f2744;
+  --navy-mid: #163556;
+  --blue: #8a4b1f;
+  --blue-bright: #6d3916;
+  --blue-soft: #f6efe4;
+  --copper: #b87333;
+  --copper-bright: #d4a15a;
+  --mask: #10211c;
+  --accent: #b87333;
+  --panel: #f0f4f8;
+  --border: #d5dee8;
+  --border-strong: #94a3b8;
+  --success: #1f6b4a;
+  --grid-line: rgba(15, 39, 68, 0.045);
+  --shadow: 0 1px 2px rgba(15, 26, 36, 0.04), 0 12px 32px rgba(15, 39, 68, 0.08);
+  --shadow-lg: 0 4px 6px rgba(15, 26, 36, 0.04), 0 24px 48px rgba(15, 39, 68, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-navy: var(--navy);
+  --color-navy-mid: var(--navy-mid);
+  --color-blue: var(--blue);
+  --color-blue-bright: var(--blue-bright);
+  --color-blue-soft: var(--blue-soft);
+  --color-accent: var(--accent);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-source-sans);
+  --font-display: var(--font-barlow);
+  --font-mono: var(--font-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--blue-soft);
+  color: var(--navy);
+}
+
+.industrial-grid {
+  background-color: #f3f1eb;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(184, 115, 51, 0.08), transparent 50%),
+    linear-gradient(to right, rgba(184, 115, 51, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 33, 28, 0.045) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+.hero-surface {
+  background:
+    linear-gradient(160deg, #0c1613 0%, #163028 48%, #1c3a30 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212, 161, 90, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 161, 90, 0.16) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 88%);
+  pointer-events: none;
+}
+
+.hero-surface::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--copper-bright), transparent);
+  pointer-events: none;
+}
+
+.schematic-frame {
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--surface);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.schematic-frame::before,
+.schematic-frame::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.schematic-frame::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1.5px solid var(--copper);
+  border-left: 1.5px solid var(--copper);
+}
+
+.schematic-frame::after {
+  right: 6px;
+  bottom: 6px;
+  border-right: 1.5px solid var(--copper);
+  border-bottom: 1.5px solid var(--copper);
+}
+
+.title-block {
+  display: grid;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.title-block div {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.title-block div:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .title-block div {
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .title-block div:last-child {
+    border-right: 0;
+  }
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.25rem;
+  background: var(--surface);
+}
+
+.spec-table th,
+.spec-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-table th {
+  width: 9.5rem;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+  background: #f7f1e8;
+}
+
+.accent-bar {
+  border-left: 3px solid var(--copper);
+}
+
+.panel-label {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+.display-font {
+  font-family: var(--font-barlow), "Arial Narrow", sans-serif;
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.fade-up-delay {
+  animation: fadeUp 0.6s ease-out 0.1s both;
+}
+
+.fade-up-delay-2 {
+  animation: fadeUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-up,
+  .fade-up-delay,
+  .fade-up-delay-2 {
+    animation: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
