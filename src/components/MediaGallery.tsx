@@ -25,7 +25,7 @@ export function MediaGallery({
             >
               <div className="relative aspect-[4/3] bg-panel">
                 <Image
-                  src={item.src}
+                  src={publicPath(item.src)}
                   alt={item.alt}
                   fill
                   className="object-contain p-1"

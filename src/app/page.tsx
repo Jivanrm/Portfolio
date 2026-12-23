@@ -5,6 +5,7 @@ import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { ProjectCard } from "@/components/ProjectCard";
 import { site } from "@/content/site";
 import { getProject } from "@/content/projects";
+import { publicPath } from "@/lib/publicPath";
 
 const proof = [
   {
@@ -116,7 +117,7 @@ export default function HomePage() {
                 }`}
               >
                 <Image
-                  src={item.src}
+                  src={publicPath(item.src)}
                   alt={item.alt}
                   fill
                   className={

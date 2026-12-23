@@ -11,6 +11,7 @@ import {
   getProjectMedia,
   projects,
 } from "@/content/projects";
+import { publicPath } from "@/lib/publicPath";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -54,7 +55,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           }`}
         >
           <Image
-            src={cover.src}
+            src={publicPath(cover.src)}
             alt={cover.alt}
             fill
             priority

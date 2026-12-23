@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/content/projects";
 import { getProjectMedia } from "@/content/projects";
+import { publicPath } from "@/lib/publicPath";
 
 export function ProjectCard({ project }: { project: Project }) {
   const media = getProjectMedia(project.slug);
@@ -19,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
       >
         {cover ? (
           <Image
-            src={cover.src}
+            src={publicPath(cover.src)}
             alt={cover.alt}
             fill
             className={
